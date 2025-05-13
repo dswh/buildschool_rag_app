@@ -77,11 +77,10 @@ if user_input:
         with st.spinner("Generating answer ⌛️"):
             loaders = []
             if pdf_file:
-                for 
-                    pdf_path = os.path.join("./", pdf_file.name)
-                    with open(pdf_path, "wb") as f:
-                        f.write(pdf_file.getbuffer())
-                    loaders.append(PyPDFLoader(pdf_path))
+                pdf_path = os.path.join("./", pdf_file.name)
+                with open(pdf_path, "wb") as f:
+                    f.write(pdf_file.getbuffer())
+                loaders.append(PyPDFLoader(pdf_path))
             if youtube_url:
                 if is_valid_youtube_url(youtube_url):
                     loaders.append(
